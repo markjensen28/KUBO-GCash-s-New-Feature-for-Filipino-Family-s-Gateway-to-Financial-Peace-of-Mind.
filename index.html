@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KUBO 4.0 - Family Financial OS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Mobile App Container -->
+    <div class="app-container">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="top-bar-content">
+                <div class="brand">
+                    <span class="brand-text">KUBO</span>
+                </div>
+                <div class="top-actions">
+                    <button class="icon-btn" onclick="showModal('notificationsModal')">
+                        <span>🔔</span>
+                        <span class="notification-badge">5</span>
+                    </button>
+                    <button class="icon-btn">
+                        <span>⚙️</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content" id="mainContent">
+            <!-- HOME SCREEN -->
+            <div class="screen active" id="homeScreen">
+                <!-- Greeting -->
+                <div class="greeting-section">
+                    <h1 class="greeting">Mabuhay, Santos Family! 👋</h1>
+                </div>
+
+                <div style="width: 100%; height: 150px; position: relative; overflow: hidden; margin-bottom: 15px;">
+                    <img src="banner.png" style="max-width: 100%; position: absolute; top: -9999px; left: -9999px; right: -9999px; bottom: -9999px; margin: auto;" alt="">
+                </div>
+
+                <!-- Family Circle Widget -->
+                <div class="family-circle-widget">
+                    <div class="circle-header">
+                        <h3>Your Family Circle</h3>
+                        <button class="btn-link" onclick="switchScreen('familyScreen')">View All</button>
+                    </div>
+                    <div class="family-avatars-circle">
+                        <div class="avatar-item" style="--avatar-color: #A55D35;" data-member="Maria">
+                            <div class="avatar-ring">
+                                <div class="avatar-inner">M</div>
+                                <div class="status-dot active"></div>
+                            </div>
+                            <span class="avatar-label">Maria</span>
+                        </div>
+                        <div class="avatar-item" style="--avatar-color: #e1bf83;" data-member="Pedro">
+                            <div class="avatar-ring">
+                                <div class="avatar-inner">P</div>
+                                <div class="status-dot active"></div>
+                            </div>
+                            <span class="avatar-label">Pedro</span>
+                        </div>
+                        <div class="avatar-item" style="--avatar-color: #7699AE;" data-member="Juan">
+                            <div class="avatar-ring">
+                                <div class="avatar-inner">J</div>
+                                <div class="status-dot active"></div>
+                            </div>
+                            <span class="avatar-label">Juan</span>
+                        </div>
+                        <div class="avatar-item" style="--avatar-color: #eab250;" data-member="Sofia">
+                            <div class="avatar-ring">
+                                <div class="avatar-inner">S</div>
+                                <div class="status-dot"></div>
+                            </div>
+                            <span class="avatar-label">Sofia</span>
+                        </div>
+                        <div class="avatar-item" style="--avatar-color: #ddcebb;" data-member="Elena">
+                            <div class="avatar-ring">
+                                <div class="avatar-inner">E</div>
+                                <div class="status-dot"></div>
+                            </div>
+                            <span class="avatar-label">Elena</span>
+                        </div>
+                        <div class="avatar-item" style="--avatar-color: #e0cda9;" data-member="Lola">
+                            <div class="avatar-ring">
+                                <div class="avatar-inner">L</div>
+                                <div class="status-dot active"></div>
+                            </div>
+                            <span class="avatar-label">Lola Rosa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="family-circle-widget">
+                    <div class="family-balance">
+                        <div class="balance-label">Total Family Balance</div>
+                        <div class="balance-amount">₱45,320.50</div>
+                    </div>
+                </div>
+
+                <!-- Collaboration Banner -->
+                <div class="collaboration-banner">
+                    <div class="collab-icon">🤝</div>
+                    <div class="collab-text">
+                        <strong>5 family members</strong> actively managing finances together<br>
+                        <span class="collab-stats">3 shared goals • 2 pending approvals • 8 transactions today</span>
+                    </div>
+                </div>
+
+                <!-- Sub-Wallets Carousel -->
+                <div class="section-header">
+                    <h2>Family Wallets</h2>
+                    <button class="btn-link" onclick="showToast('View all wallets')">View All</button>
+                </div>
+                <div class="sub-wallets-carousel">
+                    <div class="sub-wallet-card">
+                        <div class="wallet-icon">🏠</div>
+                        <div class="wallet-info">
+                            <div class="wallet-name">Household Expenses</div>
+                            <div class="wallet-balance">₱18,450</div>
+                            <div class="wallet-progress-bar">
+                                <div class="wallet-progress-fill" style="width: 74%;"></div>
+                            </div>
+                            <div class="wallet-budget">74% of ₱25,000</div>
+                        </div>
+                    </div>
+                    <div class="sub-wallet-card">
+                        <div class="wallet-icon">🎓</div>
+                        <div class="wallet-info">
+                            <div class="wallet-name">Education Fund</div>
+                            <div class="wallet-balance">₱50,000</div>
+                            <div class="wallet-progress-bar">
+                                <div class="wallet-progress-fill" style="width: 50%;"></div>
+                            </div>
+                            <div class="wallet-budget">50% of ₱100,000</div>
+                        </div>
+                    </div>
+                    <div class="sub-wallet-card">
+                        <div class="wallet-icon">🛡️</div>
+                        <div class="wallet-info">
+                            <div class="wallet-name">Emergency Savings</div>
+                            <div class="wallet-balance">₱28,000</div>
+                            <div class="wallet-progress-bar">
+                                <div class="wallet-progress-fill" style="width: 56%;"></div>
+                            </div>
+                            <div class="wallet-budget">56% of ₱50,000</div>
+                        </div>
+                    </div>
+                    <div class="sub-wallet-card">
+                        <div class="wallet-icon">💼</div>
+                        <div class="wallet-info">
+                            <div class="wallet-name">Business Capital</div>
+                            <div class="wallet-balance">₱12,000</div>
+                            <div class="wallet-progress-bar">
+                                <div class="wallet-progress-fill" style="width: 40%;"></div>
+                            </div>
+                            <div class="wallet-budget">40% of ₱30,000</div>
+                        </div>
+                    </div>
+                    <div class="sub-wallet-card">
+                        <div class="wallet-icon">👤</div>
+                        <div class="wallet-info">
+                            <div class="wallet-name">Helper Payroll</div>
+                            <div class="wallet-balance">₱8,000</div>
+                            <div class="wallet-progress-bar">
+                                <div class="wallet-progress-fill" style="width: 100%;"></div>
+                            </div>
+                            <div class="wallet-budget">100% of ₱8,000</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions-section">
+                    <button class="action-btn primary" onclick="showModal('autoPayModal')">
+                        <span class="action-icon">💳</span>
+                        <span class="action-label">Auto-Pay</span>
+                    </button>
+                    <button class="action-btn accent" onclick="switchScreen('manageScreen')">
+                        <span class="action-icon">💰</span>
+                        <span class="action-label">Allowances</span>
+                    </button>
+                    <button class="action-btn secondary" onclick="showModal('taxModal')">
+                        <span class="action-icon">📋</span>
+                        <span class="action-label">Tax Tools</span>
+                    </button>
+                    <button class="action-btn primary" onclick="switchScreen('communityScreen')">
+                        <span class="action-icon">🤝</span>
+                        <span class="action-label">Community</span>
+                    </button>
+                    <button class="action-btn accent" onclick="showModal('marketplaceModal')">
+                        <span class="action-icon">🛒</span>
+                        <span class="action-label">Marketplace</span>
+                    </button>
+                    <button class="action-btn secondary" onclick="showModal('learningModal')">
+                        <span class="action-icon">📚</span>
+                        <span class="action-label">Learning</span>
+                    </button>
+                </div>
+
+                <!-- AI Coach Widget -->
+                <div class="ai-coach-widget">
+                    <div class="ai-coach-header">
+                        <span class="ai-icon">🤖</span>
+                        <span class="ai-title">GCoach Insight</span>
+                    </div>
+                    <p class="ai-insight">Your family saved 15% more than similar households this month! 🎉</p>
+                    <button class="btn-outline btn-small" onclick="showModal('gcoachModal')" >View More Insights</button>
+                </div>
+
+                <!-- Family Activity Feed -->
+                <div class="section-header">
+                    <h2>Family Activity 📊</h2>
+                    <button class="btn-link" onclick="showModal('activityModal')">See All</button>
+                </div>
+                <div class="activity-feed">
+                    <div class="activity-item">
+                        <div class="activity-avatar" style="background-color: #A55D35;">M</div>
+                        <div class="activity-content">
+                            <div class="activity-text">💰 <strong>Maria</strong> sent ₱500 allowance to Juan</div>
+                            <div class="activity-time">10 mins ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-avatar" style="background-color: #0084FF;">P</div>
+                        <div class="activity-content">
+                            <div class="activity-text">🎯 <strong>Pedro</strong> added ₱2,000 to Vacation Fund</div>
+                            <div class="activity-time">1 hour ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-avatar" style="background-color: #7699AE;">J</div>
+                        <div class="activity-content">
+                            <div class="activity-text">🎓 <strong>Juan</strong> completed chores - allowance earned!</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-avatar" style="background-color: #E9E4DE; color: #091F46;">E</div>
+                        <div class="activity-content">
+                            <div class="activity-text">⚡ <strong>Elena</strong> received monthly payroll</div>
+                            <div class="activity-time">3 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-avatar" style="background-color: #EFBF6A;">L</div>
+                        <div class="activity-content">
+                            <div class="activity-text">🌏 <strong>Lola Rosa</strong> sent ₱5,000 for college fund</div>
+                            <div class="activity-time">5 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shared Goals Preview -->
+                <div class="section-header">
+                    <h2>Shared Goals 🎯</h2>
+                    <button class="btn-link" onclick="switchScreen('goalsScreen')">View All</button>
+                </div>
+                <div class="goals-scroll">
+                    <div class="goal-card-horizontal" onclick="showModal('goalDetailModal')">
+                        <div class="goal-header">
+                            <span class="goal-emoji">✈️</span>
+                            <span class="goal-name">Family Vacation</span>
+                        </div>
+                        <div class="goal-progress-bar">
+                            <div class="progress-fill" style="width: 60%;"></div>
+                        </div>
+                        <div class="goal-amounts">
+                            <span class="current">₱15,000</span>
+                            <span class="separator">/</span>
+                            <span class="target">₱25,000</span>
+                        </div>
+                        <div class="goal-contributors">
+                            <div class="contributor-avatars">
+                                <div class="mini-avatar" style="background-color: #A55D35;">M</div>
+                                <div class="mini-avatar" style="background-color: #0084FF;">P</div>
+                                <div class="mini-avatar" style="background-color: #EFBF6A;">L</div>
+                            </div>
+                            <span class="contributor-text">3 members contributing 💪</span>
+                        </div>
+                    </div>
+                    <div class="goal-card-horizontal" onclick="showModal('goalDetailModal2')">
+                        <div class="goal-header">
+                            <span class="goal-emoji">🎓</span>
+                            <span class="goal-name">College Fund</span>
+                        </div>
+                        <div class="goal-progress-bar">
+                            <div class="progress-fill" style="width: 50%;"></div>
+                        </div>
+                        <div class="goal-amounts">
+                            <span class="current">₱50,000</span>
+                            <span class="separator">/</span>
+                            <span class="target">₱100,000</span>
+                        </div>
+                        <div class="goal-contributors">
+                            <div class="contributor-avatars">
+                                <div class="mini-avatar" style="background-color: #A55D35;">M</div>
+                                <div class="mini-avatar" style="background-color: #0084FF;">P</div>
+                                <div class="mini-avatar" style="background-color: #EFBF6A;">L</div>
+                                <div class="mini-avatar" style="background-color: #7699AE;">J</div>
+                            </div>
+                            <span class="contributor-text">4 members contributing 💪</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gamification Widget -->
+                <div class="gamification-widget">
+                    <div class="gamification-header">
+                        <div class="level-info">
+                            <span class="level-badge">Level 5 🔥</span>
+                            <span class="streak-badge">12-day streak</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 65%;"></div>
+                    </div>
+                    <p class="progress-text">350 / 500 XP to Level 6</p>
+                    <div class="badges-row">
+                        <div class="mini-badge">💰</div>
+                        <div class="mini-badge">🔥</div>
+                        <div class="mini-badge">🤝</div>
+                        <div class="mini-badge">🎯</div>
+                        <div class="mini-badge locked">🏆</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAMILY SCREEN -->
+            <div class="screen" id="familyScreen">
+                <div class="screen-header">
+                    <h1>Your Family Circle 👨‍👩‍👧‍👦</h1>
+                    <p class="screen-subtitle">Manage family members and permissions</p>
+                </div>
+
+                <div class="member-cards">
+                    <div class="member-card">
+                        <div class="member-avatar" style="background-color: #A55D35;">M</div>
+                        <div class="member-info">
+                            <div class="member-name">Maria Santos</div>
+                            <div class="member-role admin">Admin (Mother)</div>
+                            <div class="member-status">Active now • 12-day streak 🔥</div>
+                        </div>
+                        <div class="member-actions">
+                            <button class="icon-btn-small" onclick="showModal('sendMoneyModal')">💸</button>
+                            <button class="icon-btn-small" onclick="showModal('memberDetailModal')">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-avatar" style="background-color: #0084FF;">P</div>
+                        <div class="member-info">
+                            <div class="member-name">Pedro Santos</div>
+                            <div class="member-role admin">Admin (Father)</div>
+                            <div class="member-status">Active 1h ago • 12-day streak 🔥</div>
+                        </div>
+                        <div class="member-actions">
+                            <button class="icon-btn-small">💸</button>
+                            <button class="icon-btn-small">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-avatar" style="background-color: #7699AE;">J</div>
+                        <div class="member-info">
+                            <div class="member-name">Juan Santos</div>
+                            <div class="member-role member">Member (Teen)</div>
+                            <div class="member-status">Active now • Tasks: 4/5 completed ✓</div>
+                        </div>
+                        <div class="member-actions">
+                            <button class="icon-btn-small">💸</button>
+                            <button class="icon-btn-small">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-avatar" style="background-color: #EFBF6A;">S</div>
+                        <div class="member-info">
+                            <div class="member-name">Sofia Santos</div>
+                            <div class="member-role view-only">View-Only (Kid)</div>
+                            <div class="member-status">Active 30m ago • Learning mode</div>
+                        </div>
+                        <div class="member-actions">
+                            <button class="icon-btn-small">💸</button>
+                            <button class="icon-btn-small">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-avatar" style="background-color: #E9E4DE; color: #091F46;">E</div>
+                        <div class="member-info">
+                            <div class="member-name">Elena Cruz</div>
+                            <div class="member-role helper">Member (Helper)</div>
+                            <div class="member-status">Active 2h ago • All compliant ✓</div>
+                        </div>
+                        <div class="member-actions">
+                            <button class="icon-btn-small">💸</button>
+                            <button class="icon-btn-small">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="member-card ofw">
+                        <div class="member-avatar" style="background-color: #EFBF6A;">L</div>
+                        <div class="member-info">
+                            <div class="member-name">Lola Rosa (OFW) 🌏</div>
+                            <div class="member-role ofw">Member (OFW)</div>
+                            <div class="member-status">Active from Dubai, UAE</div>
+                        </div>
+                        <div class="member-actions">
+                            <button class="icon-btn-small">💸</button>
+                            <button class="icon-btn-small">👁️</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary btn-full add-member-btn">
+                    + Add Family Member
+                </button>
+            </div>
+
+            <!-- GOALS SCREEN -->
+            <div class="screen" id="goalsScreen">
+                <div class="screen-header">
+                    <h1>Family Goals 🎯</h1>
+                    <p class="screen-subtitle">Working together towards our dreams</p>
+                </div>
+
+                <div class="filters-row">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">My Goals</button>
+                    <button class="filter-btn">Shared</button>
+                    <button class="filter-btn">Completed ✓</button>
+                </div>
+
+                <div class="goals-grid">
+                    <div class="goal-card" onclick="showModal('goalDetailModal')">
+                        <div class="goal-icon-large">✈️</div>
+                        <div class="goal-name">Family Vacation</div>
+                        <div class="goal-progress-circular">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#E9E4DE" stroke-width="8"/>
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#EFBF6A" stroke-width="8" 
+                                        stroke-dasharray="283" stroke-dashoffset="113" 
+                                        transform="rotate(-90 50 50)" stroke-linecap="round"/>
+                            </svg>
+                            <div class="progress-center">60%</div>
+                        </div>
+                        <div class="goal-amounts">
+                            <span class="current">₱15,000</span>
+                            <span class="separator">/</span>
+                            <span class="target">₱25,000</span>
+                        </div>
+                        <div class="goal-contributors">
+                            <div class="contributor-avatars">
+                                <div class="mini-avatar" style="background-color: #A55D35;">M</div>
+                                <div class="mini-avatar" style="background-color: #0084FF;">P</div>
+                                <div class="mini-avatar" style="background-color: #EFBF6A;">L</div>
+                            </div>
+                            <span class="contributor-text">3 members working together 💪</span>
+                        </div>
+                        <button class="btn-primary btn-small btn-full" onclick="event.stopPropagation(); showToast('Added ₱500 to Family Vacation! 🎉')">Add Funds</button>
+                    </div>
+
+                    <div class="goal-card" onclick="showModal('goalDetailModal2')">
+                        <div class="goal-icon-large">🎓</div>
+                        <div class="goal-name">College Fund (Juan)</div>
+                        <div class="goal-progress-circular">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#E9E4DE" stroke-width="8"/>
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#EFBF6A" stroke-width="8" 
+                                        stroke-dasharray="283" stroke-dashoffset="141.5" 
+                                        transform="rotate(-90 50 50)" stroke-linecap="round"/>
+                            </svg>
+                            <div class="progress-center">50%</div>
+                        </div>
+                        <div class="goal-amounts">
+                            <span class="current">₱50,000</span>
+                            <span class="separator">/</span>
+                            <span class="target">₱100,000</span>
+                        </div>
+                        <div class="goal-contributors">
+                            <div class="contributor-avatars">
+                                <div class="mini-avatar" style="background-color: #A55D35;">M</div>
+                                <div class="mini-avatar" style="background-color: #0084FF;">P</div>
+                                <div class="mini-avatar" style="background-color: #EFBF6A;">L</div>
+                                <div class="mini-avatar" style="background-color: #7699AE;">J</div>
+                            </div>
+                            <span class="contributor-text">4 members working together 💪</span>
+                        </div>
+                        <button class="btn-primary btn-small btn-full" onclick="event.stopPropagation(); showToast('Added ₱1,000 to College Fund! 🎓')">Add Funds</button>
+                    </div>
+
+                    <div class="goal-card" onclick="showModal('goalDetailModal3')">
+                        <div class="goal-icon-large">🛡️</div>
+                        <div class="goal-name">Emergency Fund</div>
+                        <div class="goal-progress-circular" style="margin-top: 20px;">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#E9E4DE" stroke-width="8"/>
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#EFBF6A" stroke-width="8" 
+                                        stroke-dasharray="283" stroke-dashoffset="124.5" 
+                                        transform="rotate(-90 50 50)" stroke-linecap="round"/>
+                            </svg>
+                            <div class="progress-center">56%</div>
+                        </div>
+                        <div class="goal-amounts" style="margin-top: 20px;">
+                            <span class="current">₱28,000</span>
+                            <span class="separator">/</span>
+                            <span class="target">₱50,000</span>
+                        </div>
+                        <div class="goal-contributors" style="margin-top: 15px;">
+                            <div class="contributor-avatars">
+                                <div class="mini-avatar" style="background-color: #A55D35;">M</div>
+                                <div class="mini-avatar" style="background-color: #0084FF;">P</div>
+                                <div class="mini-avatar" style="background-color: #E9E4DE; color: #091F46;">E</div>
+                            </div>
+                            <span class="contributor-text">3 members working together 💪</span>
+                        </div>
+                        <button class="btn-primary btn-small btn-full" style="margin-top: 20px;" onclick="event.stopPropagation(); showToast('Added ₱500 to Emergency Fund! 🛡️')">Add Funds</button>
+                    </div>
+
+                    <div class="goal-card" onclick="showModal('goalDetailModal4')">
+                        <div class="goal-icon-large">🏘️</div>
+                        <div class="goal-name">Santos Family's Dream House</div>
+                        <div class="goal-progress-circular">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#E9E4DE" stroke-width="8"/>
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#EFBF6A" stroke-width="8" 
+                                        stroke-dasharray="283" stroke-dashoffset="113" 
+                                        transform="rotate(-90 50 50)" stroke-linecap="round"/>
+                            </svg>
+                            <div class="progress-center">46.5%</div>
+                        </div>
+                        <div class="goal-amounts">
+                            <span class="current">₱930,015</span>
+                            <span class="separator">/</span>
+                            <span class="target">₱2,000,000</span>
+                        </div>
+                        <div class="goal-contributors">
+                            <div class="contributor-avatars">
+                                <div class="mini-avatar" style="background-color: #A55D35;">M</div>
+                                <div class="mini-avatar" style="background-color: #0084FF;">P</div>
+                                <div class="mini-avatar" style="background-color: #A55D35;">E</div>
+                                <div class="mini-avatar" style="background-color: #A55D35;">J</div>
+                                <div class="mini-avatar" style="background-color: #EFBF6A;">L</div>
+                                <div class="mini-avatar" style="background-color: #A55D35;">S</div>
+                            </div>
+                    
+                        </div>
+                        <span class="contributor-text">All family members working together</span>
+                        <button class="btn-primary btn-small btn-full" style="margin-top: 10px;" onclick="event.stopPropagation(); showToast('Added ₱10,000 to Dream House Funds!')">Add Funds</button>
+                    </div>
+
+                </div>
+
+                <button class="btn-primary btn-full" style="margin-top: 20px;">
+                    + Create New Shared Goal
+                </button>
+            </div>
+
+            <!-- COMMUNITY SCREEN -->
+            <div class="screen" id="communityScreen">
+                <div class="screen-header">
+                    <h1>Community Savings</h1>
+                    <p class="screen-subtitle">Stronger together</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs-community">
+                    <button class="tab-btn active" data-tab="paluwagan">Community</button>
+                    <button class="tab-btn" data-tab="ofw">OFW</button>
+                    <button class="tab-btn" data-tab="approvals">Approvals (2)</button>
+                </div>
+
+                <!-- Paluwagan Tab -->
+                <div class="tab-content-community active" id="paluwaganTab">
+                    <div class="community-card">
+                        <div class="community-header">
+                            <div class="community-icon">🤝</div>
+                            <div class="community-info">
+                                <div class="community-name">Barangay Savings Circle</div>
+                                <div class="community-meta">10 members • ₱2,000/month</div>
+                            </div>
+                        </div>
+                        <div class="community-progress">
+                            <div class="progress-label">Collection Progress</div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 80%;"></div>
+                            </div>
+                            <div class="progress-text">₱16,000 / ₱20,000 collected</div>
+                        </div>
+                        <div class="community-detail">
+                            <span>Next Payout:</span>
+                            <strong>December 15, 2025</strong>
+                        </div>
+                        <button class="btn-outline btn-full" style="margin-top: 12px;">View Group Chat</button>
+                    </div>
+
+                    <div class="community-card">
+                        <div class="community-header">
+                            <div class="community-icon">💼</div>
+                            <div class="community-info">
+                                <div class="community-name">Office Friends Fund</div>
+                                <div class="community-meta">5 members • ₱1,500/month</div>
+                            </div>
+                        </div>
+                        <div class="community-progress">
+                            <div class="progress-label">Collection Progress</div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 60%;"></div>
+                            </div>
+                            <div class="progress-text">₱4,500 / ₱7,500 collected</div>
+                        </div>
+                        <div class="community-detail">
+                            <span>Next Payout:</span>
+                            <strong>March 2026</strong>
+                        </div>
+                        <button class="btn-outline btn-full" style="margin-top: 12px;">View Group Chat</button>
+                    </div>
+
+                    <button class="btn-primary btn-full" style="margin-top: 20px;">
+                        + Join or Create Paluwagan
+                    </button>
+                </div>
+
+                <!-- OFW Tab -->
+                <div class="tab-content-community" id="ofwTab">
+                    <div class="ofw-card">
+                        <div class="ofw-header">
+                            <div class="ofw-avatar" style="background-color: #EFBF6A;">L</div>
+                            <div class="ofw-info">
+                                <div class="ofw-name">Lola Rosa 🌏</div>
+                                <div class="ofw-location">Dubai, UAE</div>
+                            </div>
+                            <div class="ofw-badge">OFW</div>
+                        </div>
+                        <div class="ofw-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Total Remittances (2024)</span>
+                                <span class="stat-value">₱180,000</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Contributing to Goals</span>
+                                <span class="stat-value">2 active goals</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Last Transfer</span>
+                                <span class="stat-value">₱5,000 (5 hours ago)</span>
+                            </div>
+                        </div>
+                        <div class="ofw-actions">
+                            <button class="btn-primary btn-full">Send Update 💬</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Approvals Tab -->
+                <div class="tab-content-community" id="approvalsTab">
+                    <div class="approval-card pending">
+                        <div class="approval-header">
+                            <span class="approval-icon">💻</span>
+                            <span class="status-badge warning">Pending</span>
+                        </div>
+                        <div class="approval-details">
+                            <div class="approval-title">Large Purchase</div>
+                            <div class="approval-amount">₱15,000</div>
+                            <div class="approval-description">New laptop for Juan's online classes</div>
+                            <div class="approval-requester">Requested by Maria • 2 hours ago</div>
+                        </div>
+                        <div class="approval-status">
+                            <div class="approver-item">
+                                <span>Maria</span>
+                                <span class="approved">✓ Approved</span>
+                            </div>
+                            <div class="approver-item">
+                                <span>Pedro</span>
+                                <span class="pending-text">⏳ Pending</span>
+                            </div>
+                        </div>
+                        <div class="approval-actions">
+                            <button class="btn-outline" onclick="showToast('Approval declined')">Decline</button>
+                            <button class="btn-primary" onclick="showToast('Purchase approved! ✓'); event.target.closest('.approval-card').style.opacity = '0.5';">Approve</button>
+                        </div>
+                    </div>
+
+                    <div class="approval-card pending">
+                        <div class="approval-header">
+                            <span class="approval-icon">🏥</span>
+                            <span class="status-badge warning">Pending</span>
+                        </div>
+                        <div class="approval-details">
+                            <div class="approval-title">Emergency Withdrawal</div>
+                            <div class="approval-amount">₱5,000</div>
+                            <div class="approval-description">Medical emergency - Lola's check-up</div>
+                            <div class="approval-requester">Requested by Pedro • 1 day ago</div>
+                        </div>
+                        <div class="approval-status">
+                            <div class="approver-item">
+                                <span>Pedro</span>
+                                <span class="approved">✓ Approved</span>
+                            </div>
+                            <div class="approver-item">
+                                <span>Maria</span>
+                                <span class="pending-text">⏳ Pending</span>
+                            </div>
+                        </div>
+                        <div class="approval-actions">
+                            <button class="btn-outline">Decline</button>
+                            <button class="btn-primary" onclick="showToast('Emergency approved! Medical funds released ✓'); event.target.closest('.approval-card').style.opacity = '0.5';">Approve</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REPORTS SCREEN -->
+            <div class="screen" id="reportsScreen">
+                <div class="screen-header">
+                    <h1>Financial Reports 📊</h1>
+                    <p class="screen-subtitle">Insights &amp; Analytics</p>
+                </div>
+
+                <div class="time-filters">
+                    <button class="time-filter-btn active">This Month</button>
+                    <button class="time-filter-btn">This Quarter</button>
+                    <button class="time-filter-btn">This Year</button>
+                </div>
+
+                <!-- Overview Cards -->
+                <div class="overview-cards">
+                    <div class="overview-card" style="border-left: 4px solid var(--success);">
+                        <div class="overview-label">Total Income</div>
+                        <div class="overview-amount">₱52,000</div>
+                        <div class="overview-change positive">+8% from last month</div>
+                    </div>
+                    <div class="overview-card" style="border-left: 4px solid var(--warning);">
+                        <div class="overview-label">Total Expenses</div>
+                        <div class="overview-amount">₱38,450</div>
+                        <div class="overview-change negative">-5% from last month</div>
+                    </div>
+                    <div class="overview-card" style="border-left: 4px solid var(--gcash-blue);">
+                        <div class="overview-label">Net Savings</div>
+                        <div class="overview-amount">₱13,550</div>
+                        <div class="overview-change positive">+26% from last month</div>
+                    </div>
+                    <div class="overview-card" style="border-left: 4px solid var(--slate-blue);">
+                        <div class="overview-label">Top Category</div>
+                        <div class="overview-amount">Household</div>
+                        <div class="overview-change">35% of expenses</div>
+                    </div>
+                </div>
+
+                <!-- Income vs Expenses Chart -->
+                <div class="chart-section">
+                    <h3>Income vs Expenses</h3>
+                    <div class="chart-container" style="height: 90px;">
+                        <div class="chart-card">
+                            <div class="bar-chart-horizontal">
+                                <div class="bar-row">
+                                    <span class="bar-label">Income</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill income-bar" style="width: 100%;"></div>
+                                    </div>
+                                    <span class="bar-value">₱58.5k</span>
+                                </div>
+                                <div class="bar-row">
+                                    <span class="bar-label">Expenses</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill expense-bar" style="width: 74%;"></div>
+                                    </div>
+                                    <span class="bar-value">₱43.2k</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Breakdown -->
+                <div class="chart-section">
+                    <h3>Spending by Category</h3>
+                    <div class="category-list">
+                        <div class="category-item">
+                            <div class="category-color" style="background: #007CFF;"></div>
+                            <div class="category-info">
+                                <div class="category-name">Food &amp; Groceries</div>
+                                <div class="category-bar">
+                                    <div class="category-fill" style="width: 35%; background: #007CFF;"></div>
+                                </div>
+                            </div>
+                            <div class="category-percent">35%</div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-color" style="background: #EFBF6A;"></div>
+                            <div class="category-info">
+                                <div class="category-name">Education</div>
+                                <div class="category-bar">
+                                    <div class="category-fill" style="width: 25%; background: #EFBF6A;"></div>
+                                </div>
+                            </div>
+                            <div class="category-percent">25%</div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-color" style="background: #A55D35;"></div>
+                            <div class="category-info">
+                                <div class="category-name">Utilities</div>
+                                <div class="category-bar">
+                                    <div class="category-fill" style="width: 15%; background: #A55D35;"></div>
+                                </div>
+                            </div>
+                            <div class="category-percent">15%</div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-color" style="background: #7699AE;"></div>
+                            <div class="category-info">
+                                <div class="category-name">Transportation</div>
+                                <div class="category-bar">
+                                    <div class="category-fill" style="width: 10%; background: #7699AE;"></div>
+                                </div>
+                            </div>
+                            <div class="category-percent">10%</div>
+                        </div>
+                        <div class="category-item">
+                            <div class="category-color" style="background: #E9E4DE;"></div>
+                            <div class="category-info">
+                                <div class="category-name">Others</div>
+                                <div class="category-bar">
+                                    <div class="category-fill" style="width: 15%; background: #E9E4DE;"></div>
+                                </div>
+                            </div>
+                            <div class="category-percent">15%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Contributors -->
+                <div class="section-header">
+                    <h2>Top Contributors</h2>
+                </div>
+                <div class="contributors-leaderboard">
+                    <div class="leaderboard-item">
+                        <div class="rank">1</div>
+                        <div class="leaderboard-avatar" style="background-color: #0084FF;">P</div>
+                        <div class="leaderboard-info">
+                            <div class="leaderboard-name">Pedro</div>
+                            <div class="leaderboard-bar">
+                                <div class="leaderboard-fill" style="width: 39%; background: #0084FF;"></div>
+                            </div>
+                        </div>
+                        <div class="leaderboard-amount">₱15,000<br><span>39%</span></div>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="rank">2</div>
+                        <div class="leaderboard-avatar" style="background-color: #A55D35;">M</div>
+                        <div class="leaderboard-info">
+                            <div class="leaderboard-name">Maria</div>
+                            <div class="leaderboard-bar">
+                                <div class="leaderboard-fill" style="width: 32%; background: #A55D35;"></div>
+                            </div>
+                        </div>
+                        <div class="leaderboard-amount">₱12,500<br><span>32%</span></div>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="rank">3</div>
+                        <div class="leaderboard-avatar" style="background-color: #EFBF6A;">L</div>
+                        <div class="leaderboard-info">
+                            <div class="leaderboard-name">Lola Rosa</div>
+                            <div class="leaderboard-bar">
+                                <div class="leaderboard-fill" style="width: 21%; background: #EFBF6A;"></div>
+                            </div>
+                        </div>
+                        <div class="leaderboard-amount">₱8,000<br><span>21%</span></div>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="ai-insights-section">
+                    <h3>🤖 GCoach Insights</h3>
+                    <div class="insight-card">
+                        <div class="insight-icon">🎉</div>
+                        <div class="insight-text">
+                            <strong>Great job!</strong> You spent 10% less on dining out this month.
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-icon">🏆</div>
+                        <div class="insight-text">
+                            <strong>Top performer:</strong> Your family saves more than 75% of similar households.
+                        </div>
+                    </div>
+                </div>
+
+                
+                    <!-- Weekly Spending Trend Chart -->
+                    <div class="insight-chart-card" style="margin-top: 20px;">
+                        <div class="chart-title">Weekly Spending Trend</div>
+                        <div class="chart-placeholder">
+                            <div class="bar-chart">
+                                <div class="bar" style="height: 60%;"><span>Mon</span></div>
+                                <div class="bar" style="height: 75%;"><span>Tue</span></div>
+                                <div class="bar" style="height: 45%;"><span>Wed</span></div>
+                                <div class="bar" style="height: 80%;"><span>Thu</span></div>
+                                <div class="bar" style="height: 40%;"><span>Fri</span></div>
+                                <div class="bar" style="height: 55%;"><span>Sat</span></div>
+                                <div class="bar" style="height: 35%;"><span>Sun</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+<button class="btn-outline btn-full" style="margin-top: 20px;" onclick="showToast('Report exported! 📄')">Export Report</button>
+            </div>
+
+            <!-- MORE SCREEN -->
+            <div class="screen" id="moreScreen">
+                <div class="screen-header">
+                    <h1>More</h1>
+                    <p class="screen-subtitle">Manage all KUBO features</p>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-category-label">Financial Management</div>
+                    <div class="menu-item" onclick="showModal('autoPayModal')">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #0084FF 0%, #4A90E2 100%);">💳</div>
+                        <div class="menu-info">
+                            <div class="menu-title">Auto-Pay Manager</div>
+                            <div class="menu-desc">Manage recurring bills &amp; payments</div>
+                        </div>
+                        <div class="menu-chevron">›</div>
+                    </div>
+                    <div class="menu-item" onclick="switchScreen('manageScreen')">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #EFBF6A 0%, #F4D18E 100%);">💰</div>
+                        <div class="menu-info">
+                            <div class="menu-title">Allowance Manager</div>
+                            <div class="menu-desc">Kids' tasks &amp; rewards</div>
+                        </div>
+                        <div class="menu-chevron">›</div>
+                    </div>
+                    <div class="menu-item" onclick="showModal('taxModal')">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #091F46 0%, #1a3a6b 100%);">📋</div>
+                        <div class="menu-info">
+                            <div class="menu-title">Tax &amp; MSME Tools</div>
+                            <div class="menu-desc">BIR forms &amp; business tracking</div>
+                        </div>
+                        <div class="menu-chevron">›</div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-category-label">Community &amp; Collaboration</div>
+                    <div class="menu-item" onclick="switchScreen('communityScreen')">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #7699AE 0%, #8AAEBD 100%);">🤝</div>
+                        <div class="menu-info">
+                            <div class="menu-title">Bayanihan &amp; OFW</div>
+                            <div class="menu-desc">Paluwagan &amp; family abroad</div>
+                        </div>
+                        <div class="menu-chevron">›</div>
+                    </div>
+                    <div class="menu-item" onclick="switchScreen('communityScreen')">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #00C48C 0%, #00d499 100%);">✓</div>
+                        <div class="menu-info">
+                            <div class="menu-title">Dual-Approval Center</div>
+                            <div class="menu-desc">2 pending approvals</div>
+                        </div>
+                        <div class="menu-badge">2</div>
+                        <div class="menu-chevron">›</div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-category-label">Ecosystem</div>
+                    <div class="menu-item" onclick="showModal('marketplaceModal')">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #0084FF 0%, #4A90E2 100%);">🛒</div>
+                        <div class="menu-info">
+                            <div class="menu-title">GLife Marketplace</div>
+                            <div class="menu-desc">Services &amp; family deals</div>
+                        </div>
+                        <div class="menu-chevron">›</div>
+                    </div>
+                    <div class="menu-item" onclick="showModal('learningModal')">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #EFBF6A 0%, #F4D18E 100%);">📚</div>
+                        <div class="menu-info">
+                            <div class="menu-title">Learning Hub</div>
+                            <div class="menu-desc">Financial literacy courses</div>
+                        </div>
+                        <div class="menu-chevron">›</div>
+                    </div>
+                    <div class="menu-item" onclick="showModal('gcoachModal')">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #5B8DEE 0%, #7BA3F0 100%);">🤖</div>
+                        <div class="menu-info">
+                            <div class="menu-title">GCoach AI Assistant</div>
+                            <div class="menu-desc">Smart insights &amp; recommendations</div>
+                        </div>
+                        <div class="menu-chevron">›</div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-category-label">Account</div>
+                    <div class="menu-item">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #6B6B6B 0%, #8B8B8B 100%);">⚙️</div>
+                        <div class="menu-info">
+                            <div class="menu-title">Family Settings</div>
+                            <div class="menu-desc">Manage members &amp; permissions</div>
+                        </div>
+                        <div class="menu-chevron">›</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #091F46 0%, #1a3a6b 100%);">🔒</div>
+                        <div class="menu-info">
+                            <div class="menu-title">Privacy &amp; Security</div>
+                            <div class="menu-desc">Protect your family data</div>
+                        </div>
+                        <div class="menu-chevron">›</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MANAGE SCREEN (Bills, Allowances, Payroll) -->
+            <div class="screen" id="manageScreen">
+                <div class="screen-header">
+                    <h1>Manage 💼</h1>
+                    <p class="screen-subtitle">Bills, allowances &amp; payroll</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs-manage">
+                    <button class="tab-btn active" data-tab="bills">Bills</button>
+                    <button class="tab-btn" data-tab="allowances">Allowances</button>
+                    <button class="tab-btn" data-tab="payroll">Payroll</button>
+                </div>
+
+                <!-- Bills Tab -->
+                <div class="tab-content-manage active" id="billsTab">
+                    <div class="bill-card">
+                        <div class="bill-icon">⚡</div>
+                        <div class="bill-info">
+                            <div class="bill-name">Electricity (Meralco)</div>
+                            <div class="bill-due">Due: Nov 15, 2025</div>
+                        </div>
+                        <div class="bill-right">
+                            <div class="bill-amount">₱2,450</div>
+                            <span class="status-badge success">Paid ✓</span>
+                        </div>
+                    </div>
+
+                    <div class="bill-card">
+                        <div class="bill-icon">💧</div>
+                        <div class="bill-info">
+                            <div class="bill-name">Water (Manila Water)</div>
+                            <div class="bill-due">Due: Nov 18, 2025</div>
+                        </div>
+                        <div class="bill-right">
+                            <div class="bill-amount">₱890</div>
+                            <span class="status-badge warning">Pending</span>
+                        </div>
+                    </div>
+
+                    <div class="bill-card">
+                        <div class="bill-icon">🌐</div>
+                        <div class="bill-info">
+                            <div class="bill-name">Internet (PLDT)</div>
+                            <div class="bill-due">Due: Nov 20, 2025</div>
+                        </div>
+                        <div class="bill-right">
+                            <div class="bill-amount">₱1,899</div>
+                            <span class="status-badge warning">Pending</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary btn-full" style="margin-top: 20px;">
+                        + Add New Bill
+                    </button>
+                </div>
+
+                <!-- Allowances Tab -->
+                <div class="tab-content-manage" id="allowancesTab">
+                    <div class="allowance-card">
+                        <div class="allowance-header">
+                            <div class="allowance-avatar" style="background-color: #7699AE;">J</div>
+                            <div class="allowance-info">
+                                <div class="allowance-name">Juan Santos</div>
+                                <div class="allowance-schedule">Weekly: ₱500</div>
+                            </div>
+                        </div>
+                        <div class="task-progress">
+                            <div class="task-label">Tasks Completed: 4/5 ✓</div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div class="gamification-note">🎉 Ready to send allowance! Great job on chores!</div>
+                        <button class="btn-primary btn-full" onclick="showToast('Allowance sent to Juan! ₱500 💰')">Send Allowance Now</button>
+                    </div>
+
+                    <div class="allowance-card">
+                        <div class="allowance-header">
+                            <div class="allowance-avatar" style="background-color: #EFBF6A;">S</div>
+                            <div class="allowance-info">
+                                <div class="allowance-name">Sofia Santos</div>
+                                <div class="allowance-schedule">Weekly: ₱200 (View only)</div>
+                            </div>
+                        </div>
+                        <div class="task-progress">
+                            <div class="task-label">Learning Modules: 2/3 ✓</div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 66%;"></div>
+                            </div>
+                        </div>
+                        <button class="btn-outline btn-full">Schedule Allowance</button>
+                    </div>
+                </div>
+
+                <!-- Payroll Tab -->
+                <div class="tab-content-manage" id="payrollTab">
+                    <div class="payroll-card">
+                        <div class="payroll-header">
+                            <div class="payroll-avatar" style="background-color: #E9E4DE; color: #091F46;">E</div>
+                            <div class="payroll-info">
+                                <div class="payroll-name">Elena Cruz</div>
+                                <div class="payroll-position">Household Helper</div>
+                            </div>
+                        </div>
+                        <div class="payroll-details">
+                            <div class="payroll-row">
+                                <span>Monthly Salary:</span>
+                                <strong>₱8,000</strong>
+                            </div>
+                            <div class="payroll-row">
+                                <span>Next Payout:</span>
+                                <strong>Dec 1, 2025</strong>
+                            </div>
+                            <div class="payroll-row">
+                                <span>Attendance:</span>
+                                <strong>100% (Nov)</strong>
+                            </div>
+                        </div>
+                        <div class="compliance-badges">
+                            <span class="compliance-badge">SSS ✓</span>
+                            <span class="compliance-badge">PhilHealth ✓</span>
+                            <span class="compliance-badge">Pag-IBIG ✓</span>
+                        </div>
+                        <button class="btn-primary btn-full" onclick="showToast('Payroll processed! Elena received ₱8,000 💼')">Process Payroll</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <button class="nav-item active" data-screen="homeScreen" onclick="switchScreen('homeScreen')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" data-screen="familyScreen" onclick="switchScreen('familyScreen')">
+                <span class="nav-icon">👨‍👩‍👧</span>
+                <span class="nav-label">Family</span>
+            </button>
+            <button class="nav-item" data-screen="goalsScreen" onclick="switchScreen('goalsScreen')">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-label">Goals</span>
+            </button>
+            <button class="nav-item" data-screen="reportsScreen" onclick="switchScreen('reportsScreen')">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Reports</span>
+            </button>
+            <button class="nav-item" data-screen="moreScreen" onclick="switchScreen('moreScreen')">
+                <span class="nav-icon">⋯</span>
+                <span class="nav-label">More</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <!-- Goal Detail Modal -->
+    <div class="modal" id="goalDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✈️ Family Vacation</h2>
+                <button class="modal-close" onclick="closeModal('goalDetailModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="goal-detail-progress">
+                    <div class="goal-amounts-large">
+                        <span class="current-amount">₱15,000</span>
+                        <span class="separator">/</span>
+                        <span class="target-amount">₱25,000</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 60%;"></div>
+                    </div>
+                    <div class="progress-percentage">60% Complete • ₱10,000 to go!</div>
+                </div>
+
+                <div class="goal-contributors-section">
+                    <h4>Contributors (3 members working together) 💪</h4>
+                    <div class="contributors-list">
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #0084FF;">P</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Pedro</div>
+                                <div class="contributor-contribution">₱2,000 • 1 hour ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #A55D35;">M</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Maria</div>
+                                <div class="contributor-contribution">₱1,000 • 2 days ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #EFBF6A;">L</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Lola Rosa</div>
+                                <div class="contributor-contribution">₱5,000 • 1 week ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary btn-full" onclick="closeModal('goalDetailModal'); showToast('Added ₱1,000 to Family Vacation! 🎉 Almost there!')">Add Funds to Goal</button>
+                <button class="btn-outline btn-full" style="margin-top: 12px;" onclick="closeModal('goalDetailModal')">Share with More Family</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="goalDetailModal2">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>College Fund (Juan)</h2>
+                <button class="modal-close" onclick="closeModal('goalDetailModal2')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="goal-detail-progress">
+                    <div class="goal-amounts-large">
+                        <span class="current-amount">₱50,000</span>
+                        <span class="separator">/</span>
+                        <span class="target-amount">₱100,000</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 50%;"></div>
+                    </div>
+                    <div class="progress-percentage">50% Complete • ₱50,000 to go!</div>
+                </div>
+
+                <div class="goal-contributors-section">
+                    <h4>Contributors (4 members working together)</h4>
+                    <div class="contributors-list">
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #0084FF;">P</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Pedro</div>
+                                <div class="contributor-contribution">₱20,000 • 2 months ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #A55D35;">M</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Maria</div>
+                                <div class="contributor-contribution">₱8,000 • 4 weeks ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #EFBF6A;">L</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Lola Rosa</div>
+                                <div class="contributor-contribution">₱17,000 • 2 weeks ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #7699AE;">P</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Juan</div>
+                                <div class="contributor-contribution">₱5,000 • 3 days ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary btn-full" onclick="closeModal('goalDetailModal2'); showToast('Added ₱5,000 to College Fund')">Add Funds to Goal</button>
+                <button class="btn-outline btn-full" style="margin-top: 12px;" onclick="closeModal('goalDetailModal2')">Share with More Family</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="goalDetailModal3">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Emergency Fund</h2>
+                <button class="modal-close" onclick="closeModal('goalDetailModal3')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="goal-detail-progress">
+                    <div class="goal-amounts-large">
+                        <span class="current-amount">₱28,000</span>
+                        <span class="separator">/</span>
+                        <span class="target-amount">₱50,000</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 56%;"></div>
+                    </div>
+                    <div class="progress-percentage">56% Complete • ₱22,000 to go!</div>
+                </div>
+
+                <div class="goal-contributors-section">
+                    <h4>Contributors (3 members working together)</h4>
+                    <div class="contributors-list">
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #0084FF;">P</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Pedro</div>
+                                <div class="contributor-contribution">₱13,000 • 5 hour ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #A55D35;">M</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Maria</div>
+                                <div class="contributor-contribution">₱7,000 • 3 days ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #ddcebb;">E</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Elena</div>
+                                <div class="contributor-contribution">₱8,000 • 2 week ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary btn-full" onclick="closeModal('goalDetailModal3'); showToast('Added ₱500 to Emergency Fund!')">Add Funds to Goal</button>
+                <button class="btn-outline btn-full" style="margin-top: 12px;" onclick="closeModal('goalDetailModal3')">Share with More Family</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="goalDetailModal4">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Emergency Fund</h2>
+                <button class="modal-close" onclick="closeModal('goalDetailModal4')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="goal-detail-progress">
+                    <div class="goal-amounts-large">
+                        <span class="current-amount">₱930,015</span>
+                        <span class="separator">/</span>
+                        <span class="target-amount">₱2,000,000</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 56%;"></div>
+                    </div>
+                    <div class="progress-percentage">46.5% Complete • ₱1,069,985 to go!</div>
+                </div>
+
+                <div class="goal-contributors-section">
+                    <h4>Contributors (All family members are working together)</h4>
+                    <div class="contributors-list">
+                            <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #eab250;">S</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Sofia</div>
+                                <div class="contributor-contribution">₱15 • 4 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #0084FF;">P</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Pedro</div>
+                                <div class="contributor-contribution">₱150,000 • 2 weeks ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #e0cda9;">L</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Lola Rosa</div>
+                                <div class="contributor-contribution">₱120,000 • 1 month ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #A55D35;">M</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Maria</div>
+                                <div class="contributor-contribution">₱80,000 • 2 months ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #ddcebb;">E</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Elena</div>
+                                <div class="contributor-contribution">₱50,000 • 2 months ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #7699AE;">J</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Juan</div>
+                                <div class="contributor-contribution">₱90,000 • 3 months ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #e0cda9;">L</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Lola Rosa</div>
+                                <div class="contributor-contribution">₱100,000 • 3 months ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #ddcebb;">E</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Elena</div>
+                                <div class="contributor-contribution">₱60,000 • 5 months ago</div>
+                            </div>
+                        </div>
+                        <div class="contributors-list">
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #0084FF;">P</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Pedro</div>
+                                <div class="contributor-contribution">₱75,000 • 5 months ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #A55D35;">M</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Maria</div>
+                                <div class="contributor-contribution">₱110,000 • 6 months ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #ddcebb;">E</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Elena</div>
+                                <div class="contributor-contribution">₱55,000 • 7 months ago</div>
+                            </div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-avatar" style="background-color: #e0cda9;">L</div>
+                            <div class="contributor-info">
+                                <div class="contributor-name">Lola Rosa</div>
+                                <div class="contributor-contribution">₱40,000 • 7 months ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary btn-full" onclick="closeModal('goalDetailModal4'); showToast('Added ₱10,000 to Dream House Funds!')">Add Funds to Goal</button>
+                <button class="btn-outline btn-full" style="margin-top: 12px;" onclick="closeModal('goalDetailModal4')">Share with More Family</button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div class="modal" id="notificationsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔔 Notifications</h2>
+                <button class="modal-close" onclick="closeModal('notificationsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notification-item">
+                    <div class="notification-icon">💰</div>
+                    <div class="notification-content">
+                        <div class="notification-text"><strong>Maria</strong> sent ₱500 to Juan</div>
+                        <div class="notification-time">10 mins ago</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-icon">✓</div>
+                    <div class="notification-content">
+                        <div class="notification-text">Dual approval needed for ₱15,000 purchase</div>
+                        <div class="notification-time">2 hours ago</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-icon">🎯</div>
+                    <div class="notification-content">
+                        <div class="notification-text">You're only ₱2,000 away from vacation goal!</div>
+                        <div class="notification-time">1 day ago</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-icon">🔥</div>
+                    <div class="notification-content">
+                        <div class="notification-text">7-day family savings streak! Keep it going!</div>
+                        <div class="notification-time">2 days ago</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-icon">🏆</div>
+                    <div class="notification-content">
+                        <div class="notification-text">New badge unlocked: Team Player 🤝</div>
+                        <div class="notification-time">3 days ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auto-Pay Modal -->
+    <div class="modal" id="autoPayModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>💳 Auto-Pay Manager</h2>
+                <button class="modal-close" onclick="closeModal('autoPayModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-secondary); margin-bottom: 16px;">Manage recurring bills and automatic payments</p>
+                <div class="autopay-list">
+                    <div class="autopay-item">
+                        <div class="autopay-info">
+                            <div class="autopay-name">⚡ Electricity (Meralco)</div>
+                            <div class="autopay-amount">₱2,450 • Due Nov 15</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="autopay-item">
+                        <div class="autopay-info">
+                            <div class="autopay-name">💧 Water (Manila Water)</div>
+                            <div class="autopay-amount">₱890 • Due Nov 18</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="autopay-item">
+                        <div class="autopay-info">
+                            <div class="autopay-name">🌐 Internet (PLDT)</div>
+                            <div class="autopay-amount">₱1,899 • Due Nov 20</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="autopay-item pending-approval">
+                        <div class="autopay-info">
+                            <div class="autopay-name">🎓 School Tuition (Juan)</div>
+                            <div class="autopay-amount">₱8,500 • Due Nov 30</div>
+                            <div class="approval-required">⏳ Requires dual approval</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <button class="btn-primary btn-full" style="margin-top: 16px;" onclick="closeModal('autoPayModal'); showToast('Auto-pay settings saved! 💳')">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tax & MSME Modal -->
+    <div class="modal" id="taxModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📋 Tax &amp; MSME Tools</h2>
+                <button class="modal-close" onclick="closeModal('taxModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tax-status-card">
+                    <h4>Tax Status</h4>
+                    <div class="tax-row">
+                        <span>Estimated Tax Due:</span>
+                        <strong>₱8,000</strong>
+                    </div>
+                    <div class="tax-row">
+                        <span>Tax Stash Balance:</span>
+                        <strong style="color: var(--success);">₱6,500</strong>
+                    </div>
+                    <div class="tax-row">
+                        <span>Next Filing Date:</span>
+                        <strong>Jan 15, 2026</strong>
+                    </div>
+                    <div class="progress-bar-container" style="margin-top: 12px;">
+                        <div class="progress-bar" style="width: 81%;"></div>
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;">81% saved for tax obligations</p>
+                </div>
+                <div class="tax-actions">
+                    <button class="btn-outline btn-full" onclick="showToast('BIR form pre-filled! 📄')">Pre-fill BIR Forms</button>
+                    <button class="btn-outline btn-full" style="margin-top: 12px;" onclick="showToast('Tax advisor chat opened 💬')">Chat with Tax Advisor</button>
+                </div>
+                <div class="msme-section">
+                    <h4>MSME Income Tracker</h4>
+                    <div class="msme-stats">
+                        <div class="msme-stat">
+                            <div class="msme-label">This Month Income</div>
+                            <div class="msme-value" style="color: var(--success);">₱15,000</div>
+                        </div>
+                        <div class="msme-stat">
+                            <div class="msme-label">This Month Expenses</div>
+                            <div class="msme-value" style="color: var(--warning);">₱8,500</div>
+                        </div>
+                        <div class="msme-stat">
+                            <div class="msme-label">Net Profit</div>
+                            <div class="msme-value" style="color: var(--gcash-blue);">₱6,500</div>
+                        </div>
+                    </div>
+                    <div class="compliance-status">
+                        <span style="color: var(--success); font-weight: 600;">✓ Compliance: On track</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marketplace Modal -->
+    <div class="modal" id="marketplaceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 GLife Marketplace</h2>
+                <button class="modal-close" onclick="closeModal('marketplaceModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-secondary); margin-bottom: 16px;">Family services &amp; exclusive deals</p>
+                <div class="marketplace-grid">
+                    <div class="marketplace-item">
+                        <div class="marketplace-icon">🛒</div>
+                        <div class="marketplace-label">Groceries</div>
+                    </div>
+                    <div class="marketplace-item">
+                        <div class="marketplace-icon">🎓</div>
+                        <div class="marketplace-label">Tuition</div>
+                    </div>
+                    <div class="marketplace-item">
+                        <div class="marketplace-icon">💊</div>
+                        <div class="marketplace-label">Medicine</div>
+                    </div>
+                    <div class="marketplace-item">
+                        <div class="marketplace-icon">🏥</div>
+                        <div class="marketplace-label">Insurance</div>
+                    </div>
+                    <div class="marketplace-item">
+                        <div class="marketplace-icon">⚡</div>
+                        <div class="marketplace-label">Utilities</div>
+                    </div>
+                    <div class="marketplace-item">
+                        <div class="marketplace-icon">🚗</div>
+                        <div class="marketplace-label">Transport</div>
+                    </div>
+                </div>
+                <div class="marketplace-promo">
+                    <div class="promo-badge">Family Offer</div>
+                    <p><strong>10% off groceries</strong> for families using KUBO wallets</p>
+                </div>
+                <button class="btn-primary btn-full" style="margin-top: 16px;" onclick="closeModal('marketplaceModal'); showToast('Opening marketplace... 🛒')">Browse All Services</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learning Hub Modal -->
+    <div class="modal" id="learningModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📚 Learning Hub</h2>
+                <button class="modal-close" onclick="closeModal('learningModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="learning-stats">
+                    <div class="learning-stat">
+                        <div class="stat-number">3/12</div>
+                        <div class="stat-label">Courses Completed</div>
+                    </div>
+                    <div class="learning-stat">
+                        <div class="stat-number">Top 20%</div>
+                        <div class="stat-label">Family Rank</div>
+                    </div>
+                    <div class="learning-stat">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Badges Earned</div>
+                    </div>
+                </div>
+                <h4 style="margin: 20px 0 12px 0;">Available Courses</h4>
+                <div class="course-list">
+                    <div class="course-item">
+                        <div class="course-info">
+                            <div class="course-title">💰 Budgeting Basics</div>
+                            <div class="course-meta">30 mins • Beginner</div>
+                        </div>
+                        <div class="course-badge completed">✓ Done</div>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-info">
+                            <div class="course-title">💎 Saving Strategies</div>
+                            <div class="course-meta">45 mins • Intermediate</div>
+                        </div>
+                        <div class="course-progress">60%</div>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-info">
+                            <div class="course-title">📈 Investment 101</div>
+                            <div class="course-meta">1 hour • Advanced</div>
+                        </div>
+                        <div class="course-badge">New</div>
+                    </div>
+                    <div class="course-item">
+                        <div class="course-info">
+                            <div class="course-title">📋 Tax Literacy</div>
+                            <div class="course-meta">40 mins • Intermediate</div>
+                        </div>
+                        <div class="course-badge">New</div>
+                    </div>
+                </div>
+                <button class="btn-primary btn-full" style="margin-top: 16px;" onclick="closeModal('learningModal'); showToast('Opening course... 📚')">Start Learning</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GCoach AI Modal -->
+    <div class="modal" id="gcoachModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>GCoach AI Assistant</h2>
+                <button class="modal-close" onclick="closeModal('gcoachModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="gcoach-insights">
+                    <div class="gcoach-insight-card">
+                        <div class="insight-header">📊 Spending Analysis</div>
+                        <div class="mini-chart-container" style="height: 180px;">
+                            <div class="insight-chart-card" style="margin-top: 20px;">
+                        <div class="chart-placeholder">
+                            <div class="bar-chart">
+                                <div class="bar" style="height: 60%;"><span>Mon</span></div>
+                                <div class="bar" style="height: 75%;"><span>Tue</span></div>
+                                <div class="bar" style="height: 45%;"><span>Wed</span></div>
+                                <div class="bar" style="height: 80%;"><span>Thu</span></div>
+                                <div class="bar" style="height: 40%;"><span>Fri</span></div>
+                                <div class="bar" style="height: 55%;"><span>Sat</span></div>
+                                <div class="bar" style="height: 35%;"><span>Sun</span></div>
+                            </div>
+                        </div>
+                    </div>
+                        </div>
+                    </div>
+                    <div class="gcoach-insight-card">
+                        <div class="insight-header">💡 Smart Recommendations</div>
+                        <div class="recommendation-item">
+                            <div class="rec-icon">💰</div>
+                            <div class="rec-text">Move ₱1,000 to Emergency Fund to reach 60% goal</div>
+                        </div>
+                        <div class="recommendation-item">
+                            <div class="rec-icon">💡</div>
+                            <div class="rec-text">You can save ₱500/month by switching internet providers</div>
+                        </div>
+                        <div class="recommendation-item">
+                            <div class="rec-icon">🎯</div>
+                            <div class="rec-text">Juan's allowance budget is 20% under target</div>
+                        </div>
+                    </div>
+                    <div class="gcoach-insight-card">
+                        <div class="insight-header">🏆 Benchmarking</div>
+                        <p style="color: var(--text-primary); margin: 12px 0;">Your family saves <strong style="color: var(--success);">15% more</strong> than similar households</p>
+                        <div class="benchmark-bar">
+                            <div class="benchmark-fill" style="width: 75%;"></div>
+                            <div class="benchmark-marker" style="left: 75%;">You</div>
+                        </div>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;">75th percentile ranking</p>
+                    </div>
+                </div>
+                <button class="btn-primary btn-full" style="margin-top: 16px;" onclick="closeModal('gcoachModal'); showToast('Chat with GCoach started! 💬')">Ask GCoach</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="app.js"></script>
+</body>
+</html>
